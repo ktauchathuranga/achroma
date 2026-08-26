@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
   <schema id="org.gnome.shell.extensions.achroma" path="/org/gnome/shell/extensions/achroma/">
+    <key name="is-active" type="b">
+      <default>false</default>
+      <summary>Active</summary>
+      <description>Whether the filter is active</description>
+    </key>
     <key name="current-profile" type="s">
       <default>'grayscale'</default>
       <summary>Current Profile</summary>
