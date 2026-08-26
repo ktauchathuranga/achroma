@@ -69,7 +69,7 @@ const AchromaIndicator = GObject.registerClass(
 
             this._extensionObject = extensionObject;
             this._settings = extensionObject.getSettings();
-            this._isActive = false; // Start safe
+            this._isActive = this._settings.get_boolean('is-active');
 
             this._icon = new St.Icon({
                 icon_name: 'applications-graphics-symbolic',
@@ -114,6 +114,11 @@ const AchromaIndicator = GObject.registerClass(
                     this._applyPreview();
                 }
             });
+            
+            if (this._isActive) {
+                this._refreshEffect();
+                this._icon.add_style_class_name('achroma-active');
+            }
         }
 
         _getAllProfiles() {
@@ -135,6 +140,7 @@ const AchromaIndicator = GObject.registerClass(
             this._toggleItem = new PopupMenu.PopupSwitchMenuItem('Enable Effect', this._isActive);
             this._toggleItem.connect('toggled', (item, state) => {
                 this._isActive = state;
+                this._settings.set_boolean('is-active', this._isActive)
                 if (state) {
                     this._refreshEffect();
                     this._icon.add_style_class_name('achroma-active');
