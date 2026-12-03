@@ -5,7 +5,8 @@
   "settings-schema": "org.gnome.shell.extensions.achroma",
   "shell-version": [
     "49",
-    "50"
+    "50",
+    "51"
   ],
   "url": "https://github.com/ktauchathuranga/achroma",
   "uuid": "achroma@ktauchathuranga.github.io",
